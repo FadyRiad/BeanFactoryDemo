@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--    <bean id="emp" class="com.fady.Employee">-->
+    <!--        <property name="id" value="20" ></property>-->
+    <!--        <property name="name" value="Fady" ></property>-->
+    <!--        <property name="salary" value="20000" ></property>-->
+    <!--        <property name="department" ref="dept" ></property>-->
+
+    <!--        <property name="address">-->
+    <!--            <list>-->
+    <!--                <ref bean="address1"/>-->
+    <!--                <ref bean="address2"/>-->
+    <!--            </list>-->
+    <!--        </property>-->
+
+    <!--    </bean>-->
+
+    <!-- Employee bean using constructor injection -->
+
+    <bean id="emp" class="com.fady.Employee" init-method="init" destroy-method="cleanUp">
+        <constructor-arg value="10" type="int"/>
+        <constructor-arg value="fady" type="java.lang.String"/>
+        <constructor-arg value="20000" type="double"/>
+        <constructor-arg ref="dept" type="com.fady.Department"/>
+        <constructor-arg>
+            <list>
+                <ref bean="address1"/>
+                <ref bean="address2"/>
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <bean id="showBeanLifeCycle" class="com.fady.ShowBeanLifeCycle"></bean>
+    <!-- Department bean -->
+
+    <bean id="dept" class="com.fady.Department">
+        <property name="id" value="1"/>
+        <property name="name" value="IT"/>
+    </bean>
+
+    <!-- Address beans -->
+    <bean id="address1" class="com.fady.Address">
+        <property name="id" value="1"/>
+        <property name="city" value="Dokki"/>
+    </bean>
+
+    <bean id="address2" class="com.fady.Address">
+        <property name="id" value="2"/>
+        <property name="city" value="Maadi"/>
+    </bean>
+
+</beans>
+
